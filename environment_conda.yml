@@ -1,0 +1,12 @@
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.10
+  - pip
+  - scanpy
+  - anndata
+  - scikit-learn
+  - umap-learn
+  - matplotlib
+  - seaborn

@@ -1,0 +1,40 @@
+Bootstrap: docker
+From: condaforge/miniforge3:latest
+
+# Reproducibility container for: scRNA-seq foundation model vs. PCA baseline.
+# Builds the SAME validated environment that produced the results
+# (helical 1.8.3, datasets 3.6.0, torch 2.7.0, transformers 4.51.3).
+# Code is NOT baked in: mount the repo at runtime so the container == environment.
+
+%post
+    set -e
+    ENV=/opt/env
+
+    # Phase 1: conda packages (conda-forge + bioconda), Python 3.10
+    conda create -y -p $ENV -c conda-forge -c bioconda \
+        python=3.10 scanpy anndata scikit-learn umap-learn matplotlib seaborn
+    conda clean -afy
+
+    # Phase 2: torch first, from the CUDA 12.6 wheel index (matches the H200/V100 driver)
+    $ENV/bin/pip install --no-cache-dir torch==2.7.0 --index-url https://download.pytorch.org/whl/cu126
+
+    # Phase 3: helical + datasets (pinned to validated versions)
+    $ENV/bin/pip install --no-cache-dir helical==1.8.3 datasets==3.6.0
+
+%environment
+    export PATH=/opt/env/bin:$PATH
+    export LC_ALL=C.UTF-8
+    export LANG=C.UTF-8
+
+%runscript
+    exec python "$@"
+
+%labels
+    Author Aarohi Deshpande
+    Project geneformer-celltype-ft
+    Description Reproducible env for scFM-vs-baseline cell-type annotation
+
+%help
+    Reproducibility container. Mount the cloned repo and run a script, e.g.:
+      apptainer exec --nv --bind \$PWD:/work --pwd /work \\
+        --env HF_HOME=/work/.hfcache geneformer.sif python src/baseline.py

@@ -1,0 +1,9 @@
+# runtime / caches
+logs/
+.hfcache/
+__pycache__/
+*.pyc
+# built container (multi-GB, not committed)
+*.sif
+# OS junk
+.DS_Store

@@ -1,0 +1,20 @@
+name: geneformer-ft
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.10
+  - pip
+  - scanpy
+  - anndata
+  - scikit-learn
+  - umap-learn
+  - matplotlib
+  - seaborn
+  - pip:
+      # Helical wraps Geneformer/scGPT/UCE behind one API.
+      # If pip resolution is slow on the cluster, install torch first matching
+      # the cluster CUDA, then helical.
+      - "helical"
+      - "datasets"
+      - "torch"        # let pip pick a CUDA build, or load a torch module instead

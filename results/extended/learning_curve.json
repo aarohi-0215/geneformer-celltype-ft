@@ -1,0 +1,72 @@
+[
+  {
+    "n_per_class": 25,
+    "total_train_cells": 150,
+    "baseline_macro_f1": 0.8330397286455781,
+    "geneformer_macro_f1": 0.7888968533054063,
+    "per_class_train_counts": {
+      "ERYTHROID": 25,
+      "PROGENITOR": 25,
+      "LYMPHOID": 25,
+      "MYELOID": 25,
+      "STROMA": 25,
+      "MK": 25
+    }
+  },
+  {
+    "n_per_class": 50,
+    "total_train_cells": 300,
+    "baseline_macro_f1": 0.8612884019450368,
+    "geneformer_macro_f1": 0.8400091537713147,
+    "per_class_train_counts": {
+      "STROMA": 50,
+      "MK": 50,
+      "MYELOID": 50,
+      "LYMPHOID": 50,
+      "PROGENITOR": 50,
+      "ERYTHROID": 50
+    }
+  },
+  {
+    "n_per_class": 100,
+    "total_train_cells": 553,
+    "baseline_macro_f1": 0.9211791053896317,
+    "geneformer_macro_f1": 0.8623398320961284,
+    "per_class_train_counts": {
+      "PROGENITOR": 100,
+      "STROMA": 100,
+      "ERYTHROID": 100,
+      "MYELOID": 100,
+      "MK": 100,
+      "LYMPHOID": 53
+    }
+  },
+  {
+    "n_per_class": 200,
+    "total_train_cells": 996,
+    "baseline_macro_f1": 0.9155044923465977,
+    "geneformer_macro_f1": 0.8954347650074309,
+    "per_class_train_counts": {
+      "MYELOID": 200,
+      "PROGENITOR": 176,
+      "MK": 167,
+      "ERYTHROID": 200,
+      "STROMA": 200,
+      "LYMPHOID": 53
+    }
+  },
+  {
+    "n_per_class": 300,
+    "total_train_cells": 1296,
+    "baseline_macro_f1": 0.9250490523644886,
+    "geneformer_macro_f1": 0.8945208760645004,
+    "per_class_train_counts": {
+      "ERYTHROID": 300,
+      "MK": 167,
+      "STROMA": 300,
+      "LYMPHOID": 53,
+      "MYELOID": 300,
+      "PROGENITOR": 176
+    }
+  }
+]
